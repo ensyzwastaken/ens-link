@@ -1,25 +1,11 @@
 {
   "expo": {
-    "name": "ens-link",
-    "slug": "ens-link",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "name": "ENS link", "slug": "ens-link", "version": "1.1.0", "scheme": "enslink", "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "io.github.ensyzwastaken.enslink", "infoPlist": { "UIBackgroundModes": ["bluetooth-central"] } },
+    "android": { "versionCode": 110, "package": "io.github.ensyzwastaken.enslink" },
+    "plugins": [
+      ["react-native-ble-plx", { "isBackgroundEnabled": true, "modes": ["central"], "bluetoothAlwaysPermission": "ENS link yakındaki cihazları bulmak ve kontrol etmek için Bluetooth kullanır." }],
+      "expo-audio"
+    ]
   }
 }

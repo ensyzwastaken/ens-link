@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "example-anc-headphones",
+  "brand": "Örnek",
+  "model": "ANC Kulaklık (şablon)",
+  "kind": "headphones",
+  "match": { "namePatterns": ["^ENS[-_ ]?DEMO"] },
+  "capabilities": { "eq": true, "anc": true, "ambient": true, "gameMode": true, "dualBattery": true, "rename": true, "findMe": true, "touchControls": true },
+  "estimatedLatencyMs": { "music": 160, "game": 70 },
+  "protocol": {
+    "transport": "gatt",
+    "status": "experimental",
+    "commands": {
+      "anc.off":      { "service": "fff0", "characteristic": "fff1", "hex": "AA0100" },
+      "anc.on":       { "service": "fff0", "characteristic": "fff1", "hex": "AA0101" },
+      "anc.ambient":  { "service": "fff0", "characteristic": "fff1", "hex": "AA0102" },
+      "latency.game": { "service": "fff0", "characteristic": "fff1", "hex": "AA0201" },
+      "latency.music":{ "service": "fff0", "characteristic": "fff1", "hex": "AA0200" },
+      "eq.apply":     { "service": "fff0", "characteristic": "fff2", "hex": "AA03{gains}" }
+    }
+  },
+  "maintainers": ["@your-github-handle"]
+}

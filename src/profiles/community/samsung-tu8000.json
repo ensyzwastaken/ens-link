@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "samsung-tu8000",
+  "brand": "Samsung",
+  "model": "TU8000 (Smart TV)",
+  "kind": "tv",
+  "match": { "namePatterns": ["TU8000", "^\\[?TV\\]?\\s?Samsung"] },
+  "capabilities": { "remote": "samsung-tizen", "rename": false },
+  "protocol": { "transport": "wifi", "status": "experimental" },
+  "maintainers": ["@ens-link-core"]
+}

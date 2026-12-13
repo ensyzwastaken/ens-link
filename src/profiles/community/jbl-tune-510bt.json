@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "jbl-tune-510bt",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "kind": "headphones",
+  "match": { "namePatterns": ["^JBL\\s?TUNE\\s?510\\s?BT"], "serviceUuids": ["110b"] },
+  "capabilities": { "eq": true, "gameMode": true, "rename": true, "findMe": true },
+  "estimatedLatencyMs": { "music": 180, "game": 90 },
+  "protocol": { "transport": "gatt", "status": "experimental", "commands": {} },
+  "maintainers": ["@ens-link-core"]
+}

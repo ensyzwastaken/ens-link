@@ -1,0 +1,29 @@
+# GitHub'a push edince APK'yı bulutta derler. Hesap/ücretli servis gerekmez.
+# İndirme: repo → Actions → son çalışma → Artifacts → ens-link-apk.
+# "v1.0.0" gibi bir etiket (tag) atarsan APK ayrıca Releases sayfasına eklenir.
+name: Build APK
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - run: cd android && ./gradlew assembleRelease
+      - run: mv android/app/build/outputs/apk/release/*.apk ens-link.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: ens-link-apk, path: ens-link.apk }
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with: { files: ens-link.apk }
